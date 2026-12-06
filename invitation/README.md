@@ -18,15 +18,15 @@ Mở http://127.0.0.1:3000. Lệnh setup tạo `.env.local` với mật khẩu q
 
 ## Chức năng
 
-- Phong bì giấy mở bằng biến đổi 3D, bố cục editorial, ảnh parallax khi cuộn.
-- Đếm ngược theo múi giờ Việt Nam; khi chưa có giờ lễ, đếm đến đầu ngày 27/12/2026.
+- Giữ giao diện editorial xanh olive và kem ban đầu, ảnh vòm và parallax khi cuộn. Phong bì lớn, đóng kín, bấm toàn bộ phong bì hoặc nút hướng dẫn để mở bằng biến đổi 3D. Tên hiển thị dùng Allura hỗ trợ tiếng Việt.
+- Đếm ngược đến giờ đón tiếp 14:00 ngày 27/12/2026 theo múi giờ Việt Nam.
 - RSVP có/không, số người 1–5, liên hệ và lời nhắn riêng; chỉ báo thành công sau khi lưu.
 - Lưu bút: tên và lời chúc chỉ xuất hiện công khai sau khi chủ trang duyệt.
 - `/admin`: mật khẩu, cookie HttpOnly hết hạn sau 8 giờ, danh sách phản hồi, tìm kiếm, xuất CSV, duyệt/ẩn lời chúc.
 - Tạo mã mời ngẫu nhiên trong quản trị: `/?code=xxxxxxxxxxxx`. Tên được tra trên máy chủ. Không mã, sai mã, hoặc lỗi kết nối: **Quý khách**. Không đưa cả danh sách khách vào mã JavaScript gửi cho người xem. Mã chỉ cá nhân hóa lời chào, không xác minh danh tính hoặc hạn chế vào sự kiện; người có link có thể chuyển tiếp.
 - Nút nhạc nền: giai điệu tổng hợp nhẹ bằng Web Audio, chỉ chạy khi người xem bật. Có thể cấu hình MP3 riêng.
 - Hoa giấy khi mở phong bì và gửi thành công; tôn trọng `prefers-reduced-motion`.
-- Tải lịch `.ics`; khi chưa có giờ là sự kiện cả ngày. Bản đồ chỉ hiển thị khi có địa chỉ cơ sở chính xác.
+- Tải lịch `.ics` theo giờ đón tiếp và mở bản đồ UTH tại Số 2 đường Võ Oanh, TP. Hồ Chí Minh.
 
 ## Cấu hình Google Sheets
 
@@ -60,13 +60,13 @@ Mã yêu cầu cố định tránh lặp do retry thông thường. Sheets khôn
 Trong `.env.local` (local) hoặc Vercel Environment Variables (production):
 
 ```text
-NEXT_PUBLIC_EVENT_TIME=08:00
-NEXT_PUBLIC_EVENT_LOCATION=<tên cơ sở UTH đã xác nhận>
-NEXT_PUBLIC_EVENT_ADDRESS=<địa chỉ chính xác>
+NEXT_PUBLIC_EVENT_TIME=14:00
+NEXT_PUBLIC_EVENT_LOCATION=Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh (UTH)
+NEXT_PUBLIC_EVENT_ADDRESS=Số 2 đường Võ Oanh, TP. Hồ Chí Minh
 NEXT_PUBLIC_MUSIC_URL=/audio/your-licensed-track.mp3
 ```
 
-Đây là ví dụ cấu hình giờ, **không phải giờ lễ đã xác nhận**. Bỏ trống `TIME` và `ADDRESS` đến khi có thông tin thật. Sau khi thay đổi các biến `NEXT_PUBLIC_*` cần build/deploy lại. Địa chỉ bật Google Maps nhúng và link chỉ đường. Khi chưa có địa chỉ, giao diện ghi rõ chờ cập nhật để không chỉ nhầm cơ sở.
+Thông tin chủ thiệp xác nhận: đón tiếp từ **14:00 ngày 27/12/2026**, tại **UTH, Số 2 đường Võ Oanh, TP. Hồ Chí Minh**. Đây là giờ đón tiếp, không khẳng định giờ bắt đầu nghi lễ. Sau khi thay đổi các biến `NEXT_PUBLIC_*` cần build/deploy lại. Địa chỉ bật Google Maps nhúng và link chỉ đường. Khi chưa có địa chỉ, giao diện ghi rõ chờ cập nhật để không chỉ nhầm cơ sở.
 
 Thay ảnh trong `public/images/`, sửa đường dẫn trong `components/invitation.tsx` và thay dòng chú thích ảnh minh họa. Nhạc MP3 do chủ trang cung cấp, có quyền sử dụng; nếu không có, trang dùng giai điệu tự tổng hợp.
 

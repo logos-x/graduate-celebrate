@@ -1,0 +1,207 @@
+@font-face {
+ font-family:'Allura';
+ src:url('/fonts/allura-regular.woff2') format('woff2');
+ font-style:normal;
+ font-weight:400;
+ font-display:swap;
+}
+/* Keep the original olive editorial theme; refine only the envelope and names. */
+.personal-invitation{--signature:'Allura',var(--serif)}
+.personal-invitation .graduate-name strong,
+.personal-invitation .invitation-card h2,
+.personal-invitation .invitation-card h2 em,
+.personal-invitation .signature,
+.personal-invitation .closing>p:last-child span,
+.personal-invitation .envelope-bottom>span:first-child{
+ font-family:var(--signature);
+ font-style:normal;
+ font-weight:400;
+ letter-spacing:0;
+}
+.personal-invitation .graduate-name strong{font-size:54px;line-height:1.25}
+.personal-invitation .invitation-card h2{font-size:76px;line-height:1.1}
+.personal-invitation .signature{font-size:48px}
+.personal-invitation .closing>p:last-child span{font-size:38px}
+.personal-invitation .envelope-screen{padding:100px 24px 95px}
+.personal-invitation .envelope-screen>.eyebrow{margin-bottom:35px}
+.personal-invitation .envelope{
+ width:min(960px,100%);
+ height:clamp(460px,58dvh,580px);
+ flex-shrink:0;
+ --flap-depth:56%;
+}
+.personal-invitation .envelope-flap{
+ height:var(--flap-depth);
+ background:none;
+ clip-path:none;
+ transform:rotateX(0deg);
+ filter:drop-shadow(0 2px 1px #37442d18);
+}
+.flap-paper{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.personal-invitation .envelope-flap>span{
+ position:relative;display:block;text-align:center;padding-top:32px;
+ font-size:10px;letter-spacing:3px;color:#68775b;
+}
+.personal-invitation .envelope-letter{opacity:0;transition:opacity .3s,transform .85s .2s cubic-bezier(.25,.8,.25,1)}
+.personal-invitation .envelope-front{background:#dde0ca;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.personal-invitation .wax-seal{
+ top:calc(var(--flap-depth) - 42px);left:calc(50% - 42px);
+ width:84px;height:84px;flex-direction:column;gap:3px;
+}
+.personal-invitation .wax-seal>span{font-family:var(--sans);font-size:8px;letter-spacing:1.2px;margin:0}
+.personal-invitation .wax-seal:after{
+ content:'';position:absolute;inset:-12px;border:1px solid #80946b99;
+ border-radius:50%;animation:seal-invitation 2.4s ease-out infinite;pointer-events:none;
+}
+.envelope-trigger{position:absolute;inset:0;z-index:6;width:100%;height:100%;border:0;background:transparent}
+.envelope-trigger:focus-visible{outline:2px solid #80946b;outline-offset:8px}
+.personal-invitation .envelope:has(.envelope-trigger:hover) .wax-seal,
+.personal-invitation .envelope:has(.envelope-trigger:focus-visible) .wax-seal{transform:scale(1.08)}
+.personal-invitation .envelope-address{bottom:42px;left:25px;right:25px}
+.personal-invitation .envelope-address>span{font-size:11px;margin-bottom:10px}
+.personal-invitation .envelope-address strong{font-size:40px;line-height:1.1;max-height:100px}
+.personal-invitation .open-prompt{
+ margin-top:25px;gap:7px;border:1px solid #b8c1a9;border-radius:30px;
+ background:#f7f6ec;padding:13px 23px;font-size:12px;letter-spacing:0;
+ transition:background .2s,box-shadow .2s;
+}
+.personal-invitation .open-prompt:hover{background:#e7ebdb;box-shadow:0 4px 20px #37442d14}
+.personal-invitation .open-prompt>svg{animation:none;margin-right:3px}
+.personal-invitation .is-opening .envelope-flap{transform:rotateX(180deg);z-index:0;transition:transform 1s .35s cubic-bezier(.45,0,.2,1),z-index .05s .85s}
+.personal-invitation .is-opening .envelope-letter{opacity:1;transform:translateY(-130px);transition:opacity .4s .75s,transform 1.2s .75s cubic-bezier(.2,.8,.2,1)}
+.personal-invitation .is-opening .envelope-address{opacity:0;transition:opacity .3s}
+.personal-invitation .is-opening .wax-seal:after{animation:none}
+@keyframes seal-invitation{0%{transform:scale(.96);opacity:.7}75%,100%{transform:scale(1.3);opacity:0}}
+@media(max-width:760px){
+ .personal-invitation .graduate-name strong{font-size:clamp(32px,10.2vw,40px)}
+ .personal-invitation .envelope-screen{padding-inline:14px}
+ .personal-invitation .envelope-screen>.eyebrow{margin-bottom:30px;font-size:7px;letter-spacing:1.2px}
+ .personal-invitation .envelope{height:390px;--flap-depth:56%}
+ .personal-invitation .envelope-flap>span{font-size:8px;padding-top:25px}
+ .personal-invitation .wax-seal{top:calc(var(--flap-depth) - 35px);width:70px;height:70px;left:calc(50% - 35px)}
+ .personal-invitation .envelope-address{bottom:25px;left:20px;right:20px}
+ .personal-invitation .envelope-address>span{font-size:9px;margin-bottom:8px}
+ .personal-invitation .envelope-address strong{font-size:30px;max-height:70px}
+ .personal-invitation .open-prompt{font-size:11px;padding:13px 17px}
+ .personal-invitation .envelope-bottom>span:first-child{font-size:27px}
+}
+@media(max-height:760px){
+ .personal-invitation .envelope-screen{justify-content:flex-start;padding-top:90px;padding-bottom:25px}
+ .personal-invitation .envelope-bottom{position:static;width:100%;margin-top:32px}
+}
+@media(prefers-reduced-motion:reduce){.personal-invitation .is-opening .envelope-letter{transform:none}}
+
+/* Explain why the attendance confirmation matters before guests submit. */
+.wristband-notice{
+ display:flex;align-items:flex-start;gap:13px;text-align:left;
+ padding:18px 20px;margin:24px 0;
+ border:1px solid #bec8af;border-left:3px solid #718064;
+ background:#edf0e4;color:var(--ink);
+}
+.wristband-notice>svg{margin-top:1px}
+.wristband-notice strong{display:block;font-family:var(--sans);font-size:12px;font-weight:600;line-height:1.6}
+.wristband-notice p{margin:7px 0 0;font-family:var(--sans);font-size:11px;line-height:1.9;color:#59664f}
+.closing>.wristband-notice{max-width:540px;margin:0 auto 26px}
+.entry-dialog .wristband-notice{padding:15px;margin:0 0 24px}
+@media(max-width:760px){
+ .wristband-notice{padding:16px;gap:10px}
+ .wristband-notice strong{font-size:11px}
+ .wristband-notice p{font-size:10px}
+}
+
+.contact-phone{display:inline-block;font-size:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a8b395;white-space:nowrap}
+.info-row .contact-phone{font-size:13px;padding-block:4px}
+.contact-phone:hover{color:#718064;text-decoration-color:currentColor}
+
+.info-row>div{min-width:0}
+.university-logo{display:block;width:min(320px,100%);height:auto;object-fit:contain;margin:0 0 18px}
+@media(max-width:760px){.university-logo{width:min(280px,100%)}}
+
+/* A staged opening: release the seal, unfold the flap, then lift the letter. */
+.personal-invitation .envelope-letter{inset:16px 5% 12px;padding:30px;justify-content:flex-start;border:1px solid #d6dcc7;box-shadow:0 10px 35px #30483718}
+.letter-signature{font-family:var(--signature);font-size:50px;font-weight:400;line-height:1.2}
+.envelope-letter small{font-size:12px;letter-spacing:2px}
+.personal-invitation .is-opening.envelope{animation:envelope-unfold 2.4s ease-in-out both}
+.personal-invitation .is-opening .wax-seal{animation:seal-release .65s ease-in both}
+.envelope-sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.envelope-sparkles>span{position:absolute;left:50%;top:48%;color:#b5a47c;font-size:22px;opacity:0}
+.envelope-sparkles>.is-bursting{animation:letter-sparkle 1.65s var(--spark-delay) ease-out both}
+.personal-invitation .hero h1:focus{outline:none}
+@keyframes seal-release{0%{opacity:1;transform:scale(1)}35%{opacity:1;transform:scale(1.2) rotate(-12deg)}100%{opacity:0;transform:translateY(50px) rotate(24deg) scale(.6)}}
+@keyframes envelope-unfold{0%,20%{transform:translateY(0)}40%{transform:translateY(16px) rotate(-1deg)}100%{transform:translateY(60px)}}
+@keyframes letter-sparkle{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:.8}100%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(90deg) scale(.8)}}
+/* Readable body copy and controls on both desktop and mobile. */
+.personal-invitation .eyebrow{font-size:12px}
+.personal-invitation .site-header nav{font-size:14px}
+.personal-invitation .nav-cta,.personal-invitation .button,.personal-invitation .text-button{font-size:14px}
+.personal-invitation .hero-description,.personal-invitation .graduate-name p{font-size:15px}
+.personal-invitation .graduate-name>span{font-size:11px}
+.personal-invitation .discover{font-size:13px}
+.personal-invitation .editorial-strip{font-size:11px}
+.personal-invitation .section-index{font-size:12px}
+.personal-invitation .story-copy>p:not(.eyebrow){font-size:15px;line-height:1.95}
+.personal-invitation .story-copy .image-note{font-size:12px!important}
+.personal-invitation .countdown-note{font-size:13px}
+.personal-invitation .time-block span{font-size:11px}
+.personal-invitation .invitation-card>.eyebrow{font-size:11px}
+.personal-invitation .invitation-card>p:not(.eyebrow){font-size:14px}
+.personal-invitation .invitation-card .degree{font-size:11px!important;line-height:1.8}
+.personal-invitation .invitation-date>span{font-size:10px;max-width:64px}
+.personal-invitation .info-row span{font-size:11px}
+.personal-invitation .info-row h3{font-size:16px;line-height:1.65}
+.personal-invitation .info-row p,.personal-invitation .info-row .contact-phone{font-size:15px;line-height:1.8}
+.personal-invitation .map-frame>a,.personal-invitation .map-pending p{font-size:13px}
+.personal-invitation .detail-actions .button{font-size:14px}
+.personal-invitation .cinematic-quote p{font-size:11px;line-height:1.9}
+.personal-invitation .guestbook-heading>div:last-child p,.personal-invitation .empty-wishes>p{font-size:15px}
+.personal-invitation .guestbook-note{font-size:12px;line-height:1.9}
+.personal-invitation .wish-card strong{font-size:14px}
+.personal-invitation .closing>p:last-child{font-size:14px}
+.personal-invitation .wristband-notice strong{font-size:14px}
+.personal-invitation .wristband-notice p{font-size:14px;line-height:1.85}
+.personal-invitation footer>p,.personal-invitation footer>button,.personal-invitation footer>a:last-child{font-size:12px}
+.personal-invitation .music-button>span{font-size:12px}
+.personal-invitation .envelope-screen>.eyebrow{font-size:11px;line-height:1.9}
+.personal-invitation .envelope-topline{font-size:11px}
+.personal-invitation .envelope-bottom>span:last-child{font-size:10px}
+.personal-invitation .open-prompt{font-size:15px;padding:15px 24px}
+.personal-invitation .envelope-address>span{font-size:13px}
+.personal-invitation .entry-dialog{width:min(580px,calc(100% - 30px))}
+.personal-invitation .dialog-description{font-size:14px;line-height:1.8}
+.personal-invitation form label,.personal-invitation legend{font-size:14px}
+.personal-invitation form small{font-size:12px}
+.personal-invitation input,.personal-invitation textarea,.personal-invitation select{font-size:16px;line-height:1.5}
+.personal-invitation .attendance-options>label{font-size:13px;line-height:1.5}
+.personal-invitation .form-privacy{font-size:12px;line-height:1.8}
+.personal-invitation .form-success>p:not(.eyebrow){font-size:15px}
+@media(max-width:760px){
+ .personal-invitation .site-header{height:auto;min-height:90px;padding:16px 20px;flex-wrap:wrap;gap:14px}
+ .personal-invitation .site-header nav{order:3;flex-basis:100%;justify-content:center;font-size:13px}
+ .personal-invitation .site-header nav a:first-child{display:inline}
+ .personal-invitation .nav-cta{font-size:12px}
+ .personal-invitation .envelope-screen>.eyebrow{font-size:10px;letter-spacing:1px;max-width:300px}
+ .personal-invitation .envelope-topline{font-size:9px}
+ .personal-invitation .envelope-bottom{gap:12px;flex-wrap:wrap}
+ .personal-invitation .envelope-bottom>span:last-child{font-size:8px}
+ .personal-invitation .envelope-flap>span{font-size:10px}
+ .personal-invitation .envelope-address strong{font-size:36px}
+ .personal-invitation .envelope-address>span{font-size:12px}
+ .personal-invitation .envelope-letter{padding:22px 14px;gap:12px}
+ .personal-invitation .envelope-letter>span{font-size:28px}
+ .personal-invitation .letter-signature{font-size:42px}
+ .personal-invitation .open-prompt{font-size:14px;padding:14px 18px}
+ .personal-invitation .section-index{font-size:11px;letter-spacing:.3px}
+ .personal-invitation .countdown-section .eyebrow{font-size:11px}
+ .personal-invitation .time-block{width:25%;max-width:100px}
+ .personal-invitation .time-block strong{font-size:50px}
+ .personal-invitation .invitation-date{gap:8px}
+ .personal-invitation .invitation-date>strong{font-size:34px;padding-inline:12px}
+ .personal-invitation .invitation-date>span{font-size:9px}
+ .personal-invitation .info-row{gap:12px}
+ .personal-invitation .entry-dialog{padding:32px 22px 24px}
+ .personal-invitation .entry-dialog>.eyebrow{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .personal-invitation .is-opening.envelope{animation:none;transform:none}
+ .envelope-sparkles{display:none}
+}
